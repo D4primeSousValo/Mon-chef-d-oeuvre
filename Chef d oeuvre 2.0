@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NE PAS APPUYER !</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    height:100vh;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+h1{
+    color:white;
+    text-shadow:2px 2px 5px black;
+}
+
+#btn{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    border:none;
+    background:red;
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+    transition:0.2s;
+    position:absolute;
+}
+
+#message{
+    position:absolute;
+    bottom:30px;
+    color:white;
+    font-size:28px;
+    text-shadow:1px 1px 4px black;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚫 NE PAS APPUYER 🚫</h1>
+
+<button id="btn">NE PAS APPUYER</button>
+
+<div id="message"></div>
+
+<script>
+
+const btn=document.getElementById("btn");
+const msg=document.getElementById("message");
+
+let clics=0;
+
+const phrases=[
+"😡 Je t'avais dit de ne pas cliquer !",
+"🙄 Sérieusement ? Encore ?",
+"😂 Tu ne peux vraiment pas résister !",
+"🐤 Un canard te juge en silence...",
+"🤖 Les robots prennent des notes...",
+"🍕 Tu as gagné... absolument rien !",
+"👀 Je te vois...",
+"🎉 Bravo ! Tu as cliqué pour rien."
+];
+
+btn.addEventListener("click",()=>{
+
+clics++;
+
+msg.innerHTML=phrases[Math.floor(Math.random()*phrases.length)];
+
+const x=Math.random()*(window.innerWidth-250);
+const y=Math.random()*(window.innerHeight-250);
+
+btn.style.left=x+"px";
+btn.style.top=y+"px";
+
+document.body.style.background=
+`hsl(${Math.random()*360},80%,60%)`;
+
+btn.style.transform=`rotate(${Math.random()*360}deg) scale(${0.8+Math.random()*0.8})`;
+
+if(clics==10){
+alert("🏆 Succès débloqué : Tu ignores parfaitement les consignes !");
+}
+
+if(clics==20){
+alert("👑 Tu es officiellement le roi ou la reine des curieux !");
+}
+
+});
+
+</script>
+
+</body>
+</html>
